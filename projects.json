@@ -2,7 +2,7 @@
  "app": "sorvix-projects",
  "format": 1,
  "data": {
-  "updated": 1798227184650,
+  "updated": 1798228662305,
   "contact": {
    "phone": "07719928710",
    "whatsapp": "9647719928710",
@@ -54,33 +54,6 @@
       "Keeps notes for each student",
       "Shows how many marks a student needs in semester two to pass",
       "A phone app that syncs with the computer on the same Wi-Fi"
-     ]
-    }
-   },
-   {
-    "id": "idea",
-    "color": "lilac",
-    "art": "idea",
-    "ku": {
-     "name": "Sorvix Idea",
-     "what": "ئەپێکی Android ـە کە بیرۆکەی سادە دەکاتە داواکارییەکی ڕوون بۆ AI.",
-     "purpose": "بۆ ئەوەی بیرۆکەکەت بە زمانی خۆت بنووسیت و AI باشتر لێت تێبگات.",
-     "features": [
-      "کوردی بە پیتی لاتینی، کوردی و ئینگلیزی تێدەگات",
-      "بیرۆکەکە دادەڕێژێتەوە و ئامادەی دەکات بۆ AI",
-      "بەشێک بۆ هەڵگرتنی بیرۆکەکانی خۆت بەبێ AI",
-      "دۆخی تاریک، و زمانی کوردی و ئینگلیزی"
-     ]
-    },
-    "en": {
-     "name": "Sorvix Idea",
-     "what": "An Android app that turns a rough idea into a clear request for AI.",
-     "purpose": "So you can write an idea in your own words and AI understands it better.",
-     "features": [
-      "Understands Kurdish in Latin letters, Kurdish and English",
-      "Rewrites the idea and prepares it for AI",
-      "A section for keeping your own ideas, with no AI",
-      "Dark mode, in Kurdish and English"
      ]
     }
    },
