@@ -1,0 +1,171 @@
+@font-face{font-family:Lexend;src:url(fonts/lexend-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Kufi;src:url(fonts/kufi-arabic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Vazir;src:url(fonts/vazirmatn-arabic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Vazir;src:url(fonts/vazirmatn-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F}
+
+body{
+  --bg:#fff;--ink:#0B2B29;--soft:#4A6562;--line:#D3DFDB;--field:#F1F6F4;--band:#0F3D3A;--on-band:#fff;
+  --go:#0F3D3A;--on-go:#fff;--bad:#B3371A;--sun:#FFC53D;
+  --display:Lexend,Kufi,system-ui,sans-serif;
+  color-scheme:light;
+}
+body.dark{
+  --bg:#081F1E;--ink:#EAF3F0;--soft:#A3BDB6;--line:#25453F;--field:#10302D;--band:#0F3D3A;
+  --go:#FFC53D;--on-go:#0B2B29;--bad:#FF9A7D;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 16px/1.7 Vazir,Lexend,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.35;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#view:focus{outline:none}
+/* دەقی پڕۆژەکان: ناوی لاتینی و دەقی زمانی تر بە ڕاستی دەخوێنرێنەوە */
+.n{unicode-bidi:plaintext}[dir=rtl] .n,[dir=rtl] .u{text-align:right}[dir=ltr] .n,[lang=en] .u{text-align:left}
+[hidden]{display:none!important}
+.ltr{direction:ltr;unicode-bidi:isolate}
+
+/* سەرەوە */
+#bar{background:var(--band);color:var(--on-band);padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));position:sticky;top:0;z-index:3}
+#bar>*{max-width:1040px;margin-inline:auto}
+.top{display:flex;align-items:center;gap:10px;min-height:44px}
+.top .logo{width:44px;height:44px;flex:none;margin-inline-start:-6px}
+.top h1{font-size:22px;flex:1;overflow-wrap:anywhere}
+.top .tag{font-size:13px;color:#BFD6CF;flex:none}
+.icon-btn{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:10px}
+.icon-btn svg{width:24px;height:24px}
+#bar .icon-btn.add{background:var(--sun);color:#0B2B29}
+[dir=rtl] .back svg{transform:scaleX(-1)}
+.back{margin-inline-start:-10px}
+.find{display:flex;align-items:center;margin-top:10px!important;background:#17524D;border-radius:10px;padding-inline-start:12px}
+.find:focus-within{outline:3px solid var(--sun);outline-offset:1px}
+.find>svg{width:20px;height:20px;flex:none;color:#BFD6CF}
+.find input{flex:1;height:46px;border:0;background:none;color:#fff;padding:0 10px;outline:none;font-size:16px;appearance:none}
+.find input::placeholder{color:#BFD6CF;opacity:1}
+.find input::-webkit-search-cancel-button{display:none}
+.find .icon-btn svg{transform:rotate(45deg);width:20px;height:20px}
+
+/* ناوەڕۆک */
+#view{flex:1;width:100%;max-width:1072px;margin-inline:auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px))}
+
+/* پۆستەری پڕۆژەکان */
+.yellow{--panel:#FFC53D;--ink-p:#0F3D3A}.teal{--panel:#17524D;--ink-p:#fff}.coral{--panel:#F0825F;--ink-p:#38130A}
+.lilac{--panel:#C9BDF5;--ink-p:#231A4D}.mint{--panel:#9AD8BE;--ink-p:#0B3A2C}.sky{--panel:#A9D6EE;--ink-p:#0D3148}
+.poster{--ink:var(--ink-p);background:var(--panel);color:var(--ink-p);display:grid;grid-template-columns:minmax(0,1fr) 43%;overflow:hidden;position:relative;border-radius:14px}
+.poster .art{width:100%;height:100%;align-self:end}
+.shelf{display:grid;gap:12px}
+.shelf .poster{min-height:176px;width:100%;text-align:start}
+.shelf .poster:active{transform:scale(.985)}
+.poster .say{padding:18px;padding-inline-end:6px;display:flex;flex-direction:column;gap:6px}
+.poster h2,.poster h3{font-size:25px;line-height:1.15;overflow-wrap:anywhere}
+.poster p{font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.poster .todo{margin-top:auto;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.shelf .art{max-height:200px;padding:10px;padding-inline-start:0}
+.lead.poster{margin:-16px calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)));border-radius:0;grid-template-columns:minmax(0,1fr) 46%;min-height:210px}
+.lead .say{justify-content:flex-end;padding:20px 16px;padding-inline-end:6px}
+.lead h2{font-size:32px}
+.lead .art{padding:14px;padding-inline-start:0}
+
+.part{padding-block:22px 0}
+.part h3{font-size:19px;margin-bottom:4px}
+.part p{font-size:17px;max-width:62ch;overflow-wrap:anywhere;white-space:pre-line}
+.feats{display:grid;gap:0 32px}
+.feats li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;overflow-wrap:anywhere}
+.feats li:last-child{border-bottom:0}
+.feats svg{width:22px;height:22px;margin-top:3px;stroke-width:3;color:var(--go)}
+.empty-note{color:var(--soft)}
+.empty-note a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+
+/* دوگمە */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 20px;border-radius:10px;font-weight:600;font-size:16px;line-height:1.4;text-align:center;width:100%;border:2px solid var(--go);color:var(--ink)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.go{background:var(--go);color:var(--on-go)}
+.btn.bad{border-color:var(--bad);color:var(--bad)}
+.btns{display:grid;gap:10px;margin-top:24px}
+
+/* ناردن بۆ کڕیار و GitHub (تەنها خاوەن) */
+.send{display:grid;gap:10px;padding-bottom:16px}
+.send p{font-weight:500}
+.btn[disabled]{opacity:.6;cursor:default}
+.flag{background:var(--sun);color:#0B2B29;font-weight:600;font-size:15px;padding:8px 16px;margin:-16px -16px 16px}
+.steps{display:grid;gap:22px;padding:0;margin:0;list-style:none;counter-reset:s}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px}
+.steps>li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--sun);color:#0B2B29;font-weight:700;display:grid;place-items:center;font-family:var(--display)}
+.steps>li>div{display:grid;gap:12px}
+.link{font-size:18px;font-weight:600;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;text-align:start}
+.check{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;min-height:48px;cursor:pointer}
+.check input{width:26px;height:26px;margin:2px 0;accent-color:var(--go)}
+.check b{display:block}.check small{color:var(--soft);font-size:14px}
+dialog p{white-space:pre-line;overflow-wrap:anywhere}
+dialog{max-height:calc(100% - 48px);overflow:auto}
+
+/* بەتاڵ */
+.blank{text-align:center;padding:48px 8px;display:grid;gap:8px;justify-items:center}
+.blank h2{font-size:22px}.blank p{color:var(--soft);max-width:38ch;overflow-wrap:anywhere}
+.blank .btn{width:auto;margin-top:12px}
+
+/* فۆڕم */
+.form{display:grid;gap:18px;max-width:640px}
+.form .intro{color:var(--soft)}
+.field{display:grid;gap:6px}
+.field label,.legend{font-weight:600}
+.field small,.hint{color:var(--soft);font-size:14px;font-weight:400}
+.field input,.field textarea,.field select{width:100%;min-height:50px;padding:11px 14px;border:2px solid transparent;border-bottom-color:var(--soft);border-radius:8px 8px 0 0;background:var(--field);font-size:16px}
+.field select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--soft) 50%),linear-gradient(-45deg,transparent 50%,var(--soft) 50%);background-size:7px 7px;background-repeat:no-repeat;background-position:right 22px center,right 15px center;padding-inline-end:40px}
+[dir=rtl] .field select{background-position:left 15px center,left 22px center}
+.field textarea{min-height:130px;resize:vertical;line-height:1.7}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--go)}
+.field ::placeholder{color:var(--soft);opacity:.85}
+.field.wrong input,.field.wrong textarea{border-color:var(--bad)}
+.err{color:var(--bad);font-size:14px;font-weight:600}
+.err:empty{display:none}
+.set{border-top:1px solid var(--line);padding-top:20px;margin-top:6px;display:grid;gap:18px}
+.set>h2{font-size:20px}
+.lines a{display:flex;align-items:center;gap:14px;min-height:60px;padding:8px 0;border-bottom:1px solid var(--line)}
+.lines li:last-child a{border:0}
+.lines svg{width:24px;height:24px;flex:none}
+.lines b{display:block;font-weight:600;line-height:1.5}
+.lines .ltr{color:var(--soft);user-select:text;-webkit-user-select:text;overflow-wrap:anywhere}
+
+/* ڕێکخستنەکان */
+.options{display:grid;gap:28px;max-width:640px}
+.options h2{font-size:19px;margin-bottom:10px}
+.options .hint{margin-bottom:12px}
+.pick{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--field);border-radius:10px;padding:4px;gap:4px}
+.pick button{min-height:46px;border-radius:7px;font-weight:600;font-size:15px;line-height:1.3}
+.pick [aria-pressed=true]{background:var(--go);color:var(--on-go)}
+.options .btns{margin-top:0}
+.ver{color:var(--soft);font-size:14px}
+
+/* خوارەوە */
+#tabs{position:sticky;bottom:0;z-index:3;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 max(8px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(8px,env(safe-area-inset-left,0px))}
+#tabs a{display:grid;justify-items:center;gap:2px;padding:9px 4px 8px;font-size:13px;line-height:1.4;font-weight:500;color:var(--soft)}
+#tabs svg{width:24px;height:24px}
+#tabs [aria-current]{color:var(--ink);font-weight:700}
+#tabs [aria-current] svg{background:var(--sun);color:#0B2B29;border-radius:12px;width:52px;height:28px;padding:3px 0;margin-block:-2px}
+
+/* ئاگادارکردنەوە و پرسیار */
+#toast{position:fixed;inset-inline:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));margin-inline:auto;max-width:480px;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:500;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#toast.on{opacity:1}
+dialog{border:0;border-radius:16px;padding:24px;width:min(420px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(4,20,19,.62)}
+dialog h2{font-size:21px;margin-bottom:8px;overflow-wrap:anywhere}
+dialog .btns{margin-top:20px}
+.btn.bad.go{background:var(--bad);color:var(--bg)}
+
+@media(min-width:720px){
+  .shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .shelf .poster{min-height:210px}
+  .feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feats li:nth-last-child(2):nth-child(odd){border-bottom:0}
+  .lead.poster{margin:0;border-radius:14px;min-height:260px}
+  .lead .say{padding:28px}.lead h2{font-size:42px}
+  .lead .art{max-height:280px}
+  .two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.shelf .poster:active{transform:none}}
