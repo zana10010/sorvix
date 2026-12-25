@@ -1,6 +1,6 @@
 window.SORVIX_VERSION = "1.1";
 window.SORVIX_DATA = {
- "updated": 1798228662305,
+ "updated": 1798233915726,
  "contact": {
   "phone": "07719928710",
   "whatsapp": "9647719928710",
@@ -84,6 +84,23 @@ window.SORVIX_DATA = {
      "A spending report for each salary",
      "Dark mode, in Kurdish and English"
     ]
+   }
+  },
+  {
+   "id": "ps62csno",
+   "color": "coral",
+   "art": "none",
+   "ku": {
+    "name": "Test",
+    "what": "Haha",
+    "purpose": "",
+    "features": []
+   },
+   "en": {
+    "name": "",
+    "what": "",
+    "purpose": "",
+    "features": []
    }
   }
  ]
